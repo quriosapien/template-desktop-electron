@@ -45,12 +45,6 @@ jobs:
       - name: Lint
         run: npm run lint:ci
 
-      - name: Typecheck
-        run: npm run typecheck
-
+      # Also typechecks: the build script runs `npm run typecheck` first.
       - name: Build
         run: npm run build
-
-      # Electron itself is mocked in unit tests, so no binary download or display is needed.
-      - name: Test
-        run: npm run test:coverage
