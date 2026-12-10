@@ -29,7 +29,7 @@ commitments. Pick one up, or leave the repo as-is.
   [alex8088/electron-vite#929](https://github.com/alex8088/electron-vite/issues/929) reports
   failures on this repo's Electron + Vite 8 stack and its fixes (#932, #934) are unmerged, and the
   done-when below is unreachable as written: typecheck still needs both tsconfigs. Rechecked
-  2026-11-30: no change (still `6.0.0` with no commits since, #929 and #932 open, #934 now 404s).
+  2026-12-10: no change (still `6.0.0` with no commits since, #929 and #932 open, #934 now 404s).
   Recheck once a 6.0.x lands those fixes.
   _Steps:_ once `electron-vite@6` is stable, prototype it in a branch.
   _Done when:_ it replaces `scripts/dev.ts`, `tsdown.config.ts` and the two tsconfigs with less
@@ -41,8 +41,9 @@ commitments. Pick one up, or leave the repo as-is.
   advisory. 27 moves to `@electron/get@5`, `@electron/asar@4` and `@electron/universal@3`. (The
   `http-cache-semantics` advisory that `@electron/get@3` used to raise is no longer reported.)
   npm's `latest` tag lags, so sweeps take the newest `26.x` / `6.x` from the `v26` dist-tag.
-  Rechecked 2026-11-30: still alpha (`27.0.0-alpha.15`, with `electron-updater`
-  `7.0.0-alpha.14`).
+  Rechecked 2026-12-10: still alpha (`27.0.0-alpha.17`, with `electron-updater`
+  `7.0.0-alpha.16`). 26.x's `app-builder-lib` pins `tar ^7.5.7`, so the dev-only `tar` advisories
+  that need tar 8 also wait for 27.
   _Done when:_ 27 is stable and `electron-builder` + `electron-updater` 7 are adopted, with the
   config migrated and a `npm run dist` build launched.
 
@@ -86,7 +87,7 @@ These rules are shared across the `template-*` repos and apply here too:
 - Dependency sweeps commit with a lowercase `setup:` or `chore(deps):` prefix. Nothing is pushed
   without the user's say-so.
 - **TypeScript 6** until `vue-tsc` supports TS 7, the same gate as `template-webapp-vuejs`.
-  Rechecked 2026-11-30: `typescript` 7.0.2 + `vue-tsc` 3.3.14 still fails with
+  Rechecked 2026-12-10: `typescript` 7.0.2 + `vue-tsc` 3.4.1 still fails with
   `ERR_PACKAGE_PATH_NOT_EXPORTED`.
 - **Node 26 everywhere**, enforced by `devEngines`. CI upgrades to npm 12 before `npm ci` because
   Node 26 bundles npm 11. Any sibling adding `devEngines` needs the same step.
