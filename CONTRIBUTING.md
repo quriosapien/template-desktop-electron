@@ -25,7 +25,7 @@ npm run dev                  # opens the app window
 
 ## Before pushing
 
-Run the same checks CI runs, in the same order:
+Run these before pushing. CI only runs lint and build, so tests are on you:
 
 ```bash
 npm run lint         # Biome: lint + format + import order
@@ -42,8 +42,8 @@ app from `release/`.
 
 ## What CI checks
 
-`.github/workflows/ci.yml` runs on every push to `main` and every PR: lint → typecheck → build →
-test, with coverage thresholds enforced (see `vitest.config.ts`).
+`.github/workflows/ci.yml` runs on every push to `main` and every PR: lint → build. The build
+script typechecks first; tests run locally only.
 
 `release.yml` runs only on `v*` tags; see README → Releasing.
 
