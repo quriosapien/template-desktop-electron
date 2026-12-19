@@ -46,34 +46,37 @@
     "electron-updater": "^6.8.12"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "electron": "^45.7.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.1",
-    "jsdom": "^31.1.0",
-    "lefthook": "^2.3.2",
-    "msw": "^3.0.10",
-    "pinia": "^4.1.0",
+    "jsdom": "^31.3.0",
+    "lefthook": "^2.3.3",
+    "msw": "^3.0.12",
+    "pinia": "^4.1.1",
     "sharp": "^0.35.6",
     "svgo": "^4.1.0",
     "tailwindcss": "^4.3.5",
-    "tsdown": "^0.23.9",
+    "tsdown": "^0.23.11",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vite-plugin-image-optimizer": "^2.0.3",
     "vitest": "^5.1.2",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1",
-    "vue-tsc": "^3.4.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "vue-tsc": "^3.4.3",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "semver@~7.7.3": "^7.8.6"
   },
   "allowScripts": {
     "electron-winstaller": false,
     "fsevents@2.3.3": true,
-    "lefthook@2.3.2": true
+    "lefthook@2.3.3": true
   }
 }
