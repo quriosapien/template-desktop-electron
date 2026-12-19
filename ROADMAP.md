@@ -43,7 +43,12 @@ commitments. Pick one up, or leave the repo as-is.
   npm's `latest` tag lags, so sweeps take the newest `26.x` / `6.x` from the `v26` dist-tag.
   Rechecked 2026-12-19: still alpha (`27.0.0-alpha.18`, with `electron-updater`
   `7.0.0-alpha.17`). 26.x's `app-builder-lib` pins `tar ^7.5.7`, so the dev-only `tar` advisories
-  that need tar 8 also wait for 27.
+  that need tar 8 also wait for 27. `app-builder-lib` and `electron-updater` also pin
+  `semver ~7.7.3`, which carries a ReDoS advisory
+  ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)) fixed in 7.8.6.
+  `package.json`'s `"semver@~7.7.3": "^7.8.6"` override lifts only those requests (same major,
+  added 2026-12-19; the semver 5 and 6 copies elsewhere in the tree are already patched). Drop
+  it once both packages allow 7.8.6 themselves.
   _Done when:_ 27 is stable and `electron-builder` + `electron-updater` 7 are adopted, with the
   config migrated and a `npm run dist` build launched.
 
