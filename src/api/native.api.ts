@@ -43,5 +43,8 @@ export const nativeApi: NativeApi = {
   shell: {
     openExternal: (url) => unwrap(bridge().shellOpenExternal(url)),
   },
+  log: {
+    uiError: (report) => unwrap(bridge().logUiError(report)),
+  },
   onMenuAction: (listener) => bridge().onMenuAction(listener),
 };

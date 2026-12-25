@@ -3,6 +3,7 @@ import type {
   MenuAction,
   NativeErrorPayload,
   Settings,
+  UiErrorReport,
   UpdateCheck,
 } from '../../src/types/native.types';
 
@@ -21,6 +22,7 @@ export const IPC = {
   updatesCheck: 'updates:check',
   updatesInstall: 'updates:install',
   shellOpenExternal: 'shell:open-external',
+  logUiError: 'log:ui-error',
   /** main → UI event, not an invoke channel. */
   menuAction: 'menu:action',
 } as const;
@@ -45,5 +47,6 @@ export interface NativeBridge {
   updatesCheck(): Promise<IpcResult<UpdateCheck>>;
   updatesInstall(): Promise<IpcResult<void>>;
   shellOpenExternal(url: string): Promise<IpcResult<void>>;
+  logUiError(report: UiErrorReport): Promise<IpcResult<void>>;
   onMenuAction(listener: (action: MenuAction) => void): () => void;
 }

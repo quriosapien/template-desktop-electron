@@ -1,4 +1,11 @@
-import type { AppInfo, MenuAction, NativeApi, Settings, UpdateCheck } from '@/types/native.types';
+import type {
+  AppInfo,
+  MenuAction,
+  NativeApi,
+  Settings,
+  UiErrorReport,
+  UpdateCheck,
+} from '@/types/native.types';
 import { NativeError } from '@/utils/native-error.util';
 
 export const FAKE_APP_INFO: AppInfo = {
@@ -26,6 +33,7 @@ export function createFakeNative() {
     nextUpdateCheck: { status: 'up-to-date' } as UpdateCheck,
     installCalls: 0,
     openedUrls: [] as string[],
+    uiErrors: [] as UiErrorReport[],
   };
 
   const assertSecretsAvailable = () => {
@@ -70,6 +78,11 @@ export function createFakeNative() {
         control.openedUrls.push(url);
       },
     },
+    log: {
+      uiError: async (report) => {
+        control.uiErrors.push(report);
+      },
+    },
     onMenuAction: (listener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -91,6 +104,7 @@ export function createFakeNative() {
       control.nextUpdateCheck = { status: 'up-to-date' };
       control.installCalls = 0;
       control.openedUrls = [];
+      control.uiErrors = [];
     },
   };
 }
