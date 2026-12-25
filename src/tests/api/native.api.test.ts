@@ -20,6 +20,7 @@ function stubBridge(overrides: Partial<NativeBridge> = {}): NativeBridge {
     updatesCheck: vi.fn(() => ok({ status: 'up-to-date' as const })),
     updatesInstall: vi.fn(() => ok(undefined)),
     shellOpenExternal: vi.fn(() => ok(undefined)),
+    logUiError: vi.fn(() => ok(undefined)),
     onMenuAction: vi.fn(() => () => {}),
     ...overrides,
   };
@@ -51,12 +52,14 @@ describe('nativeApi (Electron)', () => {
     await nativeApi.settings.set({ theme: 'light' });
     await nativeApi.shell.openExternal('https://example.com');
     await nativeApi.updates.install();
+    await nativeApi.log.uiError({ source: 'vue', message: 'boom' });
 
     expect(bridge.secretsSet).toHaveBeenCalledWith('refresh-token', 'value');
     expect(bridge.secretsDelete).toHaveBeenCalledWith('refresh-token');
     expect(bridge.settingsSet).toHaveBeenCalledWith({ theme: 'light' });
     expect(bridge.shellOpenExternal).toHaveBeenCalledWith('https://example.com');
     expect(bridge.updatesInstall).toHaveBeenCalled();
+    expect(bridge.logUiError).toHaveBeenCalledWith({ source: 'vue', message: 'boom' });
   });
 
   it('turns failure envelopes into NativeError with the native kind', async () => {

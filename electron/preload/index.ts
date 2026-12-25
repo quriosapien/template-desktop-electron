@@ -18,6 +18,7 @@ const bridge: NativeBridge = {
   updatesCheck: () => ipcRenderer.invoke(IPC.updatesCheck),
   updatesInstall: () => ipcRenderer.invoke(IPC.updatesInstall),
   shellOpenExternal: (url) => ipcRenderer.invoke(IPC.shellOpenExternal, url),
+  logUiError: (report) => ipcRenderer.invoke(IPC.logUiError, report),
   onMenuAction: (listener) => {
     const handler = (_event: IpcRendererEvent, action: MenuAction) => listener(action);
     ipcRenderer.on(IPC.menuAction, handler);

@@ -18,10 +18,12 @@ import { registerIpcHandlers } from './ipc/register';
 import { createSecretsHandlers, createSecretsStore } from './ipc/secrets.ipc';
 import { createSettingsHandlers, createSettingsStore } from './ipc/settings.ipc';
 import { createShellHandlers } from './ipc/shell.ipc';
+import { createUiErrorHandlers } from './ipc/ui-error.ipc';
 import { createUpdateHandlers, createUpdateService } from './ipc/updates.ipc';
 import { buildMenuTemplate } from './menu';
 import { APP_ORIGIN, registerAppScheme, serveRenderer } from './protocol';
 import { buildContentSecurityPolicy, originOf } from './security';
+import { logProcessCrashes } from './utils/crash-log.util';
 import { createLogger } from './utils/logger.util';
 import { createMainWindow } from './window';
 
@@ -68,6 +70,7 @@ function applyCspToDevServer(target: Session, devOrigin: string, csp: string): v
 
 async function start(): Promise<void> {
   const logger = createLogger({ isPackaged: app.isPackaged });
+  logProcessCrashes({ app, logger });
 
   // Packaged builds ignore ELECTRON_RENDERER_URL: an env var must never be
   // able to point a shipped app at arbitrary web content.
@@ -117,6 +120,7 @@ async function start(): Promise<void> {
         createUpdateService({ isPackaged: app.isPackaged, updater: autoUpdater }),
       ),
       ...createShellHandlers({ openExternal: (url) => shell.openExternal(url) }),
+      ...createUiErrorHandlers({ logger }),
     },
   });
 

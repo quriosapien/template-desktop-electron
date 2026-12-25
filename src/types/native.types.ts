@@ -36,6 +36,23 @@ export interface NativeErrorPayload {
   message: string;
 }
 
+/** Where the UI caught an error it is reporting to the shell's log. */
+export type UiErrorSource = 'window-error' | 'unhandled-rejection' | 'vue';
+
+/** Everything about a UI error that reaches the log file, and nothing else. */
+export interface UiErrorReport {
+  source: UiErrorSource;
+  message: string;
+  stack?: string;
+  /** Vue only: the lifecycle hook or handler that failed, and its component. */
+  info?: string;
+  /** Path only, never the query. */
+  route?: string;
+}
+
+/** Longest accepted field, in UTF-16 units. The UI truncates; the shell rejects anything longer. */
+export const UI_ERROR_LIMITS = { message: 1000, stack: 4000, info: 200, route: 200 } as const;
+
 export interface NativeApi {
   app: {
     info(): Promise<AppInfo>;
@@ -59,6 +76,10 @@ export interface NativeApi {
   shell: {
     /** Opens an https URL in the system browser; anything else is rejected natively. */
     openExternal(url: string): Promise<void>;
+  };
+  log: {
+    /** Records a UI error in the app's log file. */
+    uiError(report: UiErrorReport): Promise<void>;
   };
   /** Subscribes to native menu actions; returns an unsubscribe function. */
   onMenuAction(listener: (action: MenuAction) => void): () => void;

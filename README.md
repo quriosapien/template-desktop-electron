@@ -97,7 +97,7 @@ electron/
   main/               # main process: index.ts (wiring), window, protocol, menu, security
     config/           # the ONLY reader of process.env
     ipc/              # *.ipc.ts handler groups + register.ts (sender check, envelopes)
-    utils/            # app-error, json-file (atomic writes), logger
+    utils/            # app-error, crash-log, json-file (atomic writes), logger
   preload/            # contextBridge → window.native
   shared/             # ipc.contract.ts — channels + types shared by main, preload, UI
   tests/              # main test project, mirroring electron/
@@ -160,6 +160,31 @@ differs:
 - **Fuses** (`electron-builder.config.ts`):
   - off: `RunAsNode`, `NODE_OPTIONS`, and `--inspect`;
   - on: asar integrity and only-load-from-asar.
+
+## Logs
+
+A bug report should come with the log file, `main.log`:
+
+| OS      | Location                                                            |
+| ------- | ------------------------------------------------------------------- |
+| macOS   | `~/Library/Logs/Template Desktop Electron/`                         |
+| Windows | `%APPDATA%\Template Desktop Electron\logs\`                         |
+| Linux   | `~/.config/Template Desktop Electron/logs/` (or `$XDG_CONFIG_HOME`) |
+
+Besides startup, IPC failures and updater messages, it records:
+
+- **UI errors** (`src/utils/ui-error.util.ts`): uncaught errors, unhandled promise rejections and
+  errors inside Vue components, sent over the `log:ui-error` channel.
+  - Only the message, stack, Vue component/hook and route path are sent, each cut to a fixed
+    length. Response bodies, other error properties and the route's query never are.
+  - In production builds Vue replaces the hook name with a link to its error reference.
+  - Each distinct error is logged once a minute, and at most ten a minute, so a render loop can't
+    flood the file.
+- **Crashed processes** (`crash-log.util.ts`): the reason and exit code when a renderer or child
+  process (GPU, utility) dies.
+- **Main-process errors:** uncaught exceptions and unhandled rejections (`logger.util.ts`).
+
+Error messages are logged as they are, so don't put secrets in them.
 
 ## Mock API vs. real backend
 
